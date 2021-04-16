@@ -1,6 +1,9 @@
 Configuring the OpenVPN Auth-LDAP Plugin
 
 ## Example Configuration
+
+Copied from [auth-ldap.conf](https://github.com/threerings/openvpn-auth-ldap/blob/master/auth-ldap.conf ).
+
 ```
 <LDAP>
 	# LDAP server URL
@@ -50,7 +53,17 @@ Configuring the OpenVPN Auth-LDAP Plugin
 	# Add non-group members to a PF table (disabled)
 	#PFTable	ips_vpn_users
 
+	# Uncomment and set to true to support OpenVPN Challenge/Response
+	#PasswordIsCR	false
 	<Group>
+		# Default is true. Match full user DN if true, uid only if false.
+		# RFC2307bis   true
+
+		# Default is true. Uncomment and set to false if you want to use a Search operation to determine group
+		# membership instead of Compare. Lower performance, so Compare should generally be used, but Search is
+		# required in certain LDAP environments.
+		# UseCompareOperation   true
+
 		BaseDN		"ou=Groups,dc=example,dc=com"
 		SearchFilter	"(|(cn=developers)(cn=artists))"
 		MemberAttribute	uniqueMember
